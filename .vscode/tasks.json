@@ -1,0 +1,40 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: 配置项目",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset", "default"
+            ],
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "运行 cmake 配置，生成 build 目录"
+        },
+        {
+            "label": "CMake: 构建全部练习",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "build",
+                "--config", "Debug"
+            ],
+            "group": "build",
+            "dependsOn": "CMake: 配置项目",
+            "problemMatcher": ["$msCompile"],
+            "detail": "编译 src/ 下所有练习文件"
+        },
+        {
+            "label": "CMake: 构建并运行当前文件",
+            "type": "shell",
+            "command": "cmake --build build --config Debug --target ${fileDirnameBasename}_${fileBasenameNoExtension} && echo. && echo === 运行 ${fileBasename} === && echo. && ${workspaceFolder}/build/bin/${fileDirnameBasename}/${fileBasenameNoExtension}.exe",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$msCompile"],
+            "detail": "编译并运行当前打开的练习文件（Ctrl+Shift+B）"
+        }
+    ]
+}

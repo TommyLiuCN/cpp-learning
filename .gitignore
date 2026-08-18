@@ -1,0 +1,30 @@
+# 构建产物
+build/
+build-*/
+
+# IDE / 编辑器
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# 编译中间文件
+*.o
+*.obj
+*.pdb
+*.ilk
+*.idb
+
+# 可执行文件（build 目录内的已忽略，这里兜底 src 下意外生成的）
+src/**/*.exe
+src/**/*.obj
+src/**/*.pdb
+src/**/*.ilk
+
+# CMake 生成文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
